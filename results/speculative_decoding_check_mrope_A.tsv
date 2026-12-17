@@ -1,0 +1,5 @@
+prompt	plain_tps_median	plain_tps_min	plain_tps_max	dflash2_tps_median	dflash2_tps_min	dflash2_tps_max	speedup_median	draft_acceptance_pct	greedy_identical	n_predict	repeats
+code_placeholder	41.65	39.86	43.03	44.52	43.19	45.28	1.069	45.9	NO	128	3
+prose_placeholder	38.37	37.21	40.62	34.23	32.75	34.46	0.892	26.3	NO	128	3
+json_exploratory	38.99	36.67	40.87	39.3	38.99	40.95	1.008	39.1	NO	128	3
+math_exploratory	42.51	39.78	42.82	45.55	43.2	46.08	1.071	48.1	NO	128	3

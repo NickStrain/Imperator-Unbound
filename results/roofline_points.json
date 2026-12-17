@@ -5,33 +5,33 @@
     "ram_bw_gbps": 40.0436,
     "pcie_h2d_gbps": 12.9302
   },
-  "flops_per_token_gflop": 6.777012224,
-  "weight_bytes_touched_per_prefill_ubatch_gib": 8.798999309539795,
+  "flops_per_token_gflop": 6.645284864,
+  "weight_bytes_touched_per_prefill_ubatch_gib": 8.352299213409424,
   "runs": {
     "A_cpu_moe_ncmoe41": {
       "label": "A: -ncmoe 41 (all experts in RAM)",
       "decode": {
-        "ai_flop_per_byte": 3.6866200086007703,
-        "achieved_gflops": 267.40938143825923,
+        "ai_flop_per_byte": 3.6968818645010164,
+        "achieved_gflops": 262.21164374917123,
         "tg128_tok_s": 39.4583,
-        "gpu_bytes_per_token": 1592905728,
-        "cpu_bytes_per_token": 245366784,
-        "t_gpu_ms": 7.295922963684948,
-        "t_ram_ms": 6.127490635207623,
-        "t_pred_ms": 13.423413598892571,
-        "tok_s_pred": 74.49669881903213,
-        "efficiency_pct": 52.96650808091827,
+        "gpu_bytes_per_token": 1566326784,
+        "cpu_bytes_per_token": 231211008,
+        "t_gpu_ms": 7.174184480062585,
+        "t_ram_ms": 5.773981560099491,
+        "t_pred_ms": 12.948166040162075,
+        "tok_s_pred": 77.231014562081,
+        "efficiency_pct": 51.09126200625273,
         "measured_ms_per_token": 25.343210427210497,
-        "share_gpu_pct": 54.35221756324978,
-        "share_ram_pct": 45.64778243675022
+        "share_gpu_pct": 55.4069546050769,
+        "share_ram_pct": 44.5930453949231
       },
       "prefill": {
         "pp512_tok_s": 389.051,
         "pp4096_tok_s": 808.576,
-        "ai_flop_per_byte_ubatch512": 367.26122327301505,
-        "achieved_gflops_pp512": 2636.6033827594238,
-        "achieved_gflops_pp4096": 5479.729436033024,
-        "pct_of_fp16_peak_pp512": 8.925687241691374
+        "ai_flop_per_byte_ubatch512": 379.38281053349897,
+        "achieved_gflops_pp512": 2585.354721624064,
+        "achieved_gflops_pp4096": 5373.217854193664,
+        "pct_of_fp16_peak_pp512": 8.752195269466524
       },
       "bench_ci": {
         "pp512": {
@@ -51,11 +51,13 @@
         }
       },
       "smi": {
-        "samples": 49,
+        "samples": 38,
+        "samples_total_in_file": 49,
+        "samples_excluded_model_not_resident": 11,
         "peak_vram_mib": 2427.0,
         "median_gpu_clock_mhz_busy": 2580.0,
         "max_gpu_clock_mhz": 2595.0,
-        "median_power_w": 48.12,
+        "median_power_w": 49.825,
         "max_power_w": 57.88,
         "max_temp_c": 84.0,
         "throttle_reasons_seen": [
@@ -70,27 +72,27 @@
     "B_ncmoe24": {
       "label": "B: -ncmoe 24",
       "decode": {
-        "ai_flop_per_byte": 3.6866200086007703,
-        "achieved_gflops": 337.01065238118395,
+        "ai_flop_per_byte": 3.6968818645010164,
+        "achieved_gflops": 330.4600483594239,
         "tg128_tok_s": 49.7285,
-        "gpu_bytes_per_token": 1707724800,
+        "gpu_bytes_per_token": 1666990080,
         "cpu_bytes_per_token": 130547712,
-        "t_gpu_ms": 7.8218242077752675,
+        "t_gpu_ms": 7.635248584470536,
         "t_ram_ms": 3.2601392482194407,
-        "t_pred_ms": 11.081963455994707,
-        "tok_s_pred": 90.23671698349243,
-        "efficiency_pct": 55.10894197214327,
+        "t_pred_ms": 10.895387832689977,
+        "tok_s_pred": 91.78195538846721,
+        "efficiency_pct": 54.18112938379235,
         "measured_ms_per_token": 20.109192917542256,
-        "share_gpu_pct": 70.58157373316466,
-        "share_ram_pct": 29.418426266835343
+        "share_gpu_pct": 70.07780449597323,
+        "share_ram_pct": 29.922195504026778
       },
       "prefill": {
         "pp512_tok_s": 855.889,
         "pp4096_tok_s": 1111.61,
-        "ai_flop_per_byte_ubatch512": 367.26122327301505,
-        "achieved_gflops_pp512": 5800.370215387135,
-        "achieved_gflops_pp4096": 7533.39455832064,
-        "pct_of_fp16_peak_pp512": 19.635979672598168
+        "ai_flop_per_byte_ubatch512": 379.38281053349897,
+        "achieved_gflops_pp512": 5687.626216964096,
+        "achieved_gflops_pp4096": 7386.965107671039,
+        "pct_of_fp16_peak_pp512": 19.254307679426176
       },
       "bench_ci": {
         "pp512": {
@@ -110,11 +112,13 @@
         }
       },
       "smi": {
-        "samples": 306,
+        "samples": 347,
+        "samples_total_in_file": 1811,
+        "samples_excluded_model_not_resident": 1464,
         "peak_vram_mib": 5499.0,
         "median_gpu_clock_mhz_busy": 2580.0,
         "max_gpu_clock_mhz": 2595.0,
-        "median_power_w": 45.120000000000005,
+        "median_power_w": 40.55,
         "max_power_w": 65.86,
         "max_temp_c": 88.0,
         "throttle_reasons_seen": [
@@ -184,6 +188,8 @@
       },
       "smi": {
         "samples": 176,
+        "samples_total_in_file": 176,
+        "samples_excluded_model_not_resident": 0,
         "peak_vram_mib": 3035.0,
         "median_gpu_clock_mhz_busy": 2580.0,
         "max_gpu_clock_mhz": 2595.0,

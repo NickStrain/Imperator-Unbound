@@ -1,0 +1,283 @@
+{
+  "taken_at_unix": 1797479543,
+  "uptime": "20:52:23 up 40 min,  1 user,  load average: 1.78, 0.92, 0.70",
+  "memory_bytes": {
+    "MemTotal": 15473631232,
+    "MemFree": 342704128,
+    "MemAvailable": 11561148416,
+    "Cached": 11290157056,
+    "Buffers": 50016256,
+    "SwapTotal": 4294963200,
+    "SwapFree": 1391591424,
+    "Dirty": 176734208,
+    "Writeback": 0
+  },
+  "pressure": {
+    "memory": {
+      "some": {
+        "avg10": "0.62",
+        "avg60": "1.50",
+        "avg300": "0.65",
+        "total": "5318993"
+      },
+      "full": {
+        "avg10": "0.62",
+        "avg60": "1.50",
+        "avg300": "0.65",
+        "total": "5293916"
+      }
+    },
+    "io": {
+      "some": {
+        "avg10": "1.04",
+        "avg60": "1.39",
+        "avg300": "0.52",
+        "total": "6996136"
+      },
+      "full": {
+        "avg10": "1.04",
+        "avg60": "1.39",
+        "avg300": "0.52",
+        "total": "6767007"
+      }
+    },
+    "cpu": {
+      "some": {
+        "avg10": "0.00",
+        "avg60": "0.00",
+        "avg300": "0.00",
+        "total": "6412017"
+      },
+      "full": {
+        "avg10": "0.00",
+        "avg60": "0.00",
+        "avg300": "0.00",
+        "total": "0"
+      }
+    }
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "driver_version": "595.112.07",
+    "clocks.sm": "210",
+    "clocks.max.sm": "3105",
+    "power.draw": "1.96",
+    "power.limit": "[N/A]",
+    "power.default_limit": "55.00",
+    "power.min_limit": "5.00",
+    "power.max_limit": "90.00",
+    "enforced.power.limit": "55.00",
+    "temperature.gpu": "57",
+    "pstate": "P8",
+    "memory.used": "41",
+    "memory.total": "8188",
+    "utilization.gpu": "0",
+    "clocks_throttle_reasons.active": "0x0000000000000001"
+  },
+  "gpu_processes": [],
+  "power_profile": "balanced",
+  "ac_online": {
+    "ACAD": "1",
+    "ucsi-source-psy-USBC000:001": "0",
+    "ucsi-source-psy-USBC000:002": "0"
+  },
+  "top_by_cpu": [
+    {
+      "pid": 23596,
+      "comm": "python3",
+      "pcpu": 12.5,
+      "pmem": 0.1,
+      "rss_kib": 17076,
+      "stat": "S"
+    },
+    {
+      "pid": 20880,
+      "comm": "brave",
+      "pcpu": 12.3,
+      "pmem": 3.4,
+      "rss_kib": 526268,
+      "stat": "Sl"
+    },
+    {
+      "pid": 23318,
+      "comm": "resources",
+      "pcpu": 8.6,
+      "pmem": 1.5,
+      "rss_kib": 236512,
+      "stat": "Sl"
+    },
+    {
+      "pid": 5664,
+      "comm": "gnome-shell",
+      "pcpu": 8.5,
+      "pmem": 1.2,
+      "rss_kib": 186020,
+      "stat": "Ssl"
+    },
+    {
+      "pid": 23346,
+      "comm": "resources-proce",
+      "pcpu": 4.9,
+      "pmem": 0.1,
+      "rss_kib": 28208,
+      "stat": "Sl"
+    },
+    {
+      "pid": 20145,
+      "comm": "brave",
+      "pcpu": 3.3,
+      "pmem": 1.2,
+      "rss_kib": 189776,
+      "stat": "Sl"
+    },
+    {
+      "pid": 9507,
+      "comm": "brave",
+      "pcpu": 2.9,
+      "pmem": 0.2,
+      "rss_kib": 42244,
+      "stat": "Sl"
+    },
+    {
+      "pid": 20197,
+      "comm": "brave",
+      "pcpu": 2.2,
+      "pmem": 0.5,
+      "rss_kib": 80340,
+      "stat": "Sl"
+    },
+    {
+      "pid": 13796,
+      "comm": "code",
+      "pcpu": 2.0,
+      "pmem": 0.7,
+      "rss_kib": 111048,
+      "stat": "Sl"
+    },
+    {
+      "pid": 11052,
+      "comm": "ptyxis",
+      "pcpu": 1.4,
+      "pmem": 0.2,
+      "rss_kib": 38964,
+      "stat": "Sl"
+    },
+    {
+      "pid": 13219,
+      "comm": "code",
+      "pcpu": 1.3,
+      "pmem": 1.5,
+      "rss_kib": 241328,
+      "stat": "Sl"
+    },
+    {
+      "pid": 12215,
+      "comm": "claude",
+      "pcpu": 1.3,
+      "pmem": 0.0,
+      "rss_kib": 3168,
+      "stat": "Tl"
+    }
+  ],
+  "top_by_rss": [
+    {
+      "pid": 20880,
+      "comm": "brave",
+      "pcpu": 12.3,
+      "pmem": 3.4,
+      "rss_kib": 526268,
+      "stat": "Sl"
+    },
+    {
+      "pid": 13219,
+      "comm": "code",
+      "pcpu": 1.3,
+      "pmem": 1.5,
+      "rss_kib": 241328,
+      "stat": "Sl"
+    },
+    {
+      "pid": 23318,
+      "comm": "resources",
+      "pcpu": 8.6,
+      "pmem": 1.5,
+      "rss_kib": 236512,
+      "stat": "Sl"
+    },
+    {
+      "pid": 20145,
+      "comm": "brave",
+      "pcpu": 3.3,
+      "pmem": 1.2,
+      "rss_kib": 189776,
+      "stat": "Sl"
+    },
+    {
+      "pid": 5664,
+      "comm": "gnome-shell",
+      "pcpu": 8.5,
+      "pmem": 1.2,
+      "rss_kib": 186020,
+      "stat": "Ssl"
+    },
+    {
+      "pid": 18399,
+      "comm": "claude",
+      "pcpu": 0.7,
+      "pmem": 0.9,
+      "rss_kib": 149680,
+      "stat": "Sl+"
+    },
+    {
+      "pid": 20386,
+      "comm": "brave",
+      "pcpu": 0.6,
+      "pmem": 0.9,
+      "rss_kib": 147344,
+      "stat": "Sl"
+    },
+    {
+      "pid": 20396,
+      "comm": "brave",
+      "pcpu": 0.6,
+      "pmem": 0.9,
+      "rss_kib": 145152,
+      "stat": "Sl"
+    },
+    {
+      "pid": 13796,
+      "comm": "code",
+      "pcpu": 2.0,
+      "pmem": 0.7,
+      "rss_kib": 111048,
+      "stat": "Sl"
+    },
+    {
+      "pid": 20197,
+      "comm": "brave",
+      "pcpu": 2.2,
+      "pmem": 0.5,
+      "rss_kib": 80340,
+      "stat": "Sl"
+    },
+    {
+      "pid": 15126,
+      "comm": "code",
+      "pcpu": 0.2,
+      "pmem": 0.4,
+      "rss_kib": 73684,
+      "stat": "Sl"
+    },
+    {
+      "pid": 20916,
+      "comm": "brave",
+      "pcpu": 0.1,
+      "pmem": 0.4,
+      "rss_kib": 72972,
+      "stat": "Sl"
+    }
+  ],
+  "zombie_count": 13,
+  "cpu_count": 16,
+  "perf_event_paranoid": "4"
+}

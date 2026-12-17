@@ -1,0 +1,7 @@
+config	cache_mib	tps_mean_4prompts	tps_mean_check	peak_vram_mib	acceptance_pct_mean	note
+mtp_nocache_d3	0	47.25	47.25	5691	70.2	
+mtp_cache1024_d3	1024	72.55	72.55	6737	76.9	identical acceptance across cache sizes
+mtp_cache1792_d3	1792	80.14	80.14	7505	76.9	identical acceptance across cache sizes
+mtp_cache2048_d3	2048	80.26	80.26	7761	76.9	identical acceptance across cache sizes
+mtp_cache1280_d3	1280	73.28	73.28	6993	76.9	identical acceptance across cache sizes
+mtp_cache1536_d3	1536	77.42	77.42	7249	76.9	identical acceptance across cache sizes

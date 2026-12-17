@@ -7,9 +7,11 @@
   "meta": {
     "architecture": "qwen4exp",
     "block_count": 41,
+    "nextn_predict_layers": 1,
     "n_expert": 256,
     "n_expert_used": 8,
-    "embedding_length": 2048
+    "embedding_length": 2048,
+    "decoder_layers": 40
   },
   "total_bytes": 21261327872,
   "total_gib": 19.801154613494873,
@@ -22,16 +24,16 @@
       "tensors": 1
     },
     "routed_experts": {
-      "bytes": 7851737088,
-      "gib": 7.3125,
-      "params": 33017561088,
-      "tensors": 123
+      "bytes": 7398752256,
+      "gib": 6.890625,
+      "params": 32212254720,
+      "tensors": 120
     },
     "attention_linear": {
-      "bytes": 806002176,
-      "gib": 0.750648021697998,
-      "params": 1325873024,
-      "tensors": 320
+      "bytes": 788042240,
+      "gib": 0.7339215278625488,
+      "params": 1297298560,
+      "tensors": 310
     },
     "token_emb_output": {
       "bytes": 572129280,
@@ -39,85 +41,145 @@
       "params": 1017118720,
       "tensors": 2
     },
+    "mtp_block": {
+      "bytes": 486792192,
+      "gib": 0.45336055755615234,
+      "params": 858624768,
+      "tensors": 30
+    },
     "other": {
-      "bytes": 415436800,
-      "gib": 0.3869056701660156,
-      "params": 394018816,
-      "tensors": 296
+      "bytes": 408518656,
+      "gib": 0.380462646484375,
+      "params": 385024000,
+      "tensors": 289
     },
     "shared_experts": {
-      "bytes": 88612864,
-      "gib": 0.08252716064453125,
-      "params": 129058816,
-      "tensors": 164
-    },
-    "mtp_head": {
-      "bytes": 7151616,
-      "gib": 0.00666046142578125,
-      "params": 12601344,
-      "tensors": 6
+      "bytes": 86835200,
+      "gib": 0.08087158203125,
+      "params": 125911040,
+      "tensors": 160
     }
   },
   "lookup_bytes_excluded": 11806322688,
-  "mtp_bytes_excluded": 7151616,
+  "mtp_bytes_excluded": 486792192,
   "active_per_token": {
-    "params": 3388506112.0,
-    "params_fixed": 2356707328,
-    "params_routed": 1031798784.0,
-    "bytes": 1838272512.0,
-    "gib": 1.7120246887207031,
+    "params": 3322642432.0,
+    "params_fixed": 2316009472,
+    "params_routed": 1006632960.0,
+    "bytes": 1797537792.0,
+    "gib": 1.6740875244140625,
     "routed_fraction": 0.03125
   },
-  "flops_per_token": 6777012224.0,
-  "gflop_per_token": 6.777012224,
+  "flops_per_token": 6645284864.0,
+  "gflop_per_token": 6.645284864,
   "bytes_per_token_by_ncmoe": {
     "41": {
       "ncmoe": 41,
-      "gpu_bytes_per_token": 1592905728,
-      "cpu_bytes_per_token": 245366784,
-      "gpu_gib_per_token": 1.4835090637207031,
-      "cpu_gib_per_token": 0.228515625,
-      "routed_experts_on_cpu_gib": 7.3125
+      "decoder_layers_on_cpu": 40,
+      "gpu_bytes_per_token": 1566326784,
+      "cpu_bytes_per_token": 231211008,
+      "gpu_gib_per_token": 1.4587554931640625,
+      "cpu_gib_per_token": 0.21533203125,
+      "routed_experts_on_cpu_gib": 6.890625
     },
     "40": {
       "ncmoe": 40,
-      "gpu_bytes_per_token": 1607061504,
+      "decoder_layers_on_cpu": 40,
+      "gpu_bytes_per_token": 1566326784,
       "cpu_bytes_per_token": 231211008,
-      "gpu_gib_per_token": 1.4966926574707031,
+      "gpu_gib_per_token": 1.4587554931640625,
       "cpu_gib_per_token": 0.21533203125,
       "routed_experts_on_cpu_gib": 6.890625
     },
     "36": {
       "ncmoe": 36,
-      "gpu_bytes_per_token": 1634062336,
+      "decoder_layers_on_cpu": 36,
+      "gpu_bytes_per_token": 1593327616,
       "cpu_bytes_per_token": 204210176,
-      "gpu_gib_per_token": 1.5218391418457031,
+      "gpu_gib_per_token": 1.4839019775390625,
       "cpu_gib_per_token": 0.190185546875,
       "routed_experts_on_cpu_gib": 6.0859375
     },
     "32": {
       "ncmoe": 32,
-      "gpu_bytes_per_token": 1661063168,
+      "decoder_layers_on_cpu": 32,
+      "gpu_bytes_per_token": 1620328448,
       "cpu_bytes_per_token": 177209344,
-      "gpu_gib_per_token": 1.5469856262207031,
+      "gpu_gib_per_token": 1.5090484619140625,
       "cpu_gib_per_token": 0.1650390625,
       "routed_experts_on_cpu_gib": 5.28125
     },
     "28": {
       "ncmoe": 28,
-      "gpu_bytes_per_token": 1684393984,
+      "decoder_layers_on_cpu": 28,
+      "gpu_bytes_per_token": 1643659264,
       "cpu_bytes_per_token": 153878528,
-      "gpu_gib_per_token": 1.5687141418457031,
+      "gpu_gib_per_token": 1.5307769775390625,
       "cpu_gib_per_token": 0.143310546875,
       "routed_experts_on_cpu_gib": 4.5859375
     },
     "24": {
       "ncmoe": 24,
-      "gpu_bytes_per_token": 1707724800,
+      "decoder_layers_on_cpu": 24,
+      "gpu_bytes_per_token": 1666990080,
       "cpu_bytes_per_token": 130547712,
-      "gpu_gib_per_token": 1.5904426574707031,
+      "gpu_gib_per_token": 1.5525054931640625,
       "cpu_gib_per_token": 0.12158203125,
       "routed_experts_on_cpu_gib": 3.890625
+    },
+    "22": {
+      "ncmoe": 22,
+      "decoder_layers_on_cpu": 22,
+      "gpu_bytes_per_token": 1677869056,
+      "cpu_bytes_per_token": 119668736,
+      "gpu_gib_per_token": 1.5626373291015625,
+      "cpu_gib_per_token": 0.1114501953125,
+      "routed_experts_on_cpu_gib": 3.56640625
+    },
+    "20": {
+      "ncmoe": 20,
+      "decoder_layers_on_cpu": 20,
+      "gpu_bytes_per_token": 1688748032,
+      "cpu_bytes_per_token": 108789760,
+      "gpu_gib_per_token": 1.5727691650390625,
+      "cpu_gib_per_token": 0.101318359375,
+      "routed_experts_on_cpu_gib": 3.2421875
+    },
+    "18": {
+      "ncmoe": 18,
+      "decoder_layers_on_cpu": 18,
+      "gpu_bytes_per_token": 1699627008,
+      "cpu_bytes_per_token": 97910784,
+      "gpu_gib_per_token": 1.5829010009765625,
+      "cpu_gib_per_token": 0.0911865234375,
+      "routed_experts_on_cpu_gib": 2.91796875
+    },
+    "16": {
+      "ncmoe": 16,
+      "decoder_layers_on_cpu": 16,
+      "gpu_bytes_per_token": 1710505984,
+      "cpu_bytes_per_token": 87031808,
+      "gpu_gib_per_token": 1.5930328369140625,
+      "cpu_gib_per_token": 0.0810546875,
+      "routed_experts_on_cpu_gib": 2.59375
+    },
+    "14": {
+      "ncmoe": 14,
+      "decoder_layers_on_cpu": 14,
+      "gpu_bytes_per_token": 1721384960,
+      "cpu_bytes_per_token": 76152832,
+      "gpu_gib_per_token": 1.6031646728515625,
+      "cpu_gib_per_token": 0.0709228515625,
+      "routed_experts_on_cpu_gib": 2.26953125
+    },
+    "12": {
+      "ncmoe": 12,
+      "decoder_layers_on_cpu": 12,
+      "gpu_bytes_per_token": 1732263936,
+      "cpu_bytes_per_token": 65273856,
+      "gpu_gib_per_token": 1.6132965087890625,
+      "cpu_gib_per_token": 0.060791015625,
+      "routed_experts_on_cpu_gib": 1.9453125
     }
   },
   "notes": [

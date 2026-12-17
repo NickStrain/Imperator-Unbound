@@ -1,0 +1,2 @@
+label	decode_wall_ms_per_token	gpu_busy_ms_per_token_graphs	gpu_idle_ms_per_token	gpu_idle_pct	graph_launches_per_token	h2d_load_MB	h2d_decode_MB_per_token	d2h_decode_MB_per_token	pcie_copy_ms_per_token	cpu_samples_leaf	cpu_pct_libgomp_barrier_spin	cpu_pct_libggml_cpu	cpu_pct_expert_dot_products
+config_B_cpu_sampling	37.0265	13.9030	23.1236	62.4513	28.8203	4792.2852	1.5907	1.1829	0.2956	26381	42.9514	18.4072	17.7211

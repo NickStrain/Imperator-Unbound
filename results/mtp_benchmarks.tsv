@@ -1,0 +1,101 @@
+config	label	method	depth	cache_mib	mtp_source	prompt	requests	tps_mean	tps_median	tps_min	tps_max	tps_sd	tps_range
+plain_nocache	A	plain	0	0	-	code	3	36.21	34.32	32.76	41.55	4.69	8.78
+plain_nocache	A	plain	0	0	-	prose	3	41.22	42.26	39.07	42.34	1.86	3.27
+plain_nocache	A	plain	0	0	-	json	3	41.43	41.32	40.64	42.35	0.86	1.71
+plain_nocache	A	plain	0	0	-	math	3	41.79	41.87	41.29	42.22	0.47	0.92
+plain_cache1024	B	plain	0	1024	-	code	3	49.82	50.51	47.31	51.62	2.24	4.31
+plain_cache1024	B	plain	0	1024	-	prose	3	48.92	48.54	47.99	50.23	1.17	2.25
+plain_cache1024	B	plain	0	1024	-	json	3	47.67	48.37	45.68	48.97	1.75	3.30
+plain_cache1024	B	plain	0	1024	-	math	3	48.14	47.94	45.74	50.74	2.51	5.00
+dflash2_nocache_d3	D0	dflash2	3	0	-	code	3	38.65	38.54	33.76	43.66	4.95	9.90
+dflash2_nocache_d3	D0	dflash2	3	0	-	prose	3	33.44	33.08	32.53	34.71	1.14	2.18
+dflash2_nocache_d3	D0	dflash2	3	0	-	json	3	39.70	39.35	38.80	40.95	1.12	2.15
+dflash2_nocache_d3	D0	dflash2	3	0	-	math	3	43.60	44.79	40.96	45.06	2.30	4.10
+dflash2_cache1024_d3	D	dflash2	3	1024	-	code	3	63.51	63.37	57.32	69.85	6.26	12.52
+dflash2_cache1024_d3	D	dflash2	3	1024	-	prose	3	56.92	57.91	51.68	61.18	4.83	9.50
+dflash2_cache1024_d3	D	dflash2	3	1024	-	json	3	63.35	64.45	59.73	65.85	3.21	6.13
+dflash2_cache1024_d3	D	dflash2	3	1024	-	math	3	66.32	66.45	62.39	70.12	3.87	7.73
+mtp_nocache_d3	E3	mtp	3	0	built-in	code	3	51.79	52.71	49.08	53.57	2.39	4.50
+mtp_nocache_d3	E3	mtp	3	0	built-in	prose	3	42.57	42.77	39.72	45.23	2.76	5.51
+mtp_nocache_d3	E3	mtp	3	0	built-in	json	3	42.52	43.90	36.20	47.45	5.75	11.25
+mtp_nocache_d3	E3	mtp	3	0	built-in	math	3	52.12	52.93	48.78	54.65	3.01	5.86
+mtp_cache1024_d3	F	mtp	3	1024	built-in	code	3	74.09	79.98	59.55	82.72	12.66	23.17
+mtp_cache1024_d3	F	mtp	3	1024	built-in	prose	3	70.44	68.82	67.65	74.86	3.87	7.21
+mtp_cache1024_d3	F	mtp	3	1024	built-in	json	3	72.89	72.04	68.64	78.00	4.73	9.35
+mtp_cache1024_d3	F	mtp	3	1024	built-in	math	3	72.77	72.71	66.19	79.41	6.61	13.22
+mtp_cache1792_d3	G	mtp	3	1792	built-in	code	3	80.52	85.22	68.38	87.94	10.60	19.56
+mtp_cache1792_d3	G	mtp	3	1792	built-in	prose	3	77.89	79.38	71.76	82.54	5.54	10.78
+mtp_cache1792_d3	G	mtp	3	1792	built-in	json	3	82.61	83.26	78.02	86.55	4.30	8.53
+mtp_cache1792_d3	G	mtp	3	1792	built-in	math	3	79.56	78.04	73.69	86.97	6.77	13.27
+mtp_cache2048_d3	G2	mtp	3	2048	built-in	code	3	83.32	85.92	70.17	93.86	12.06	23.69
+mtp_cache2048_d3	G2	mtp	3	2048	built-in	prose	3	76.86	76.93	71.14	82.52	5.69	11.38
+mtp_cache2048_d3	G2	mtp	3	2048	built-in	json	3	81.37	88.08	64.71	91.31	14.52	26.61
+mtp_cache2048_d3	G2	mtp	3	2048	built-in	math	3	79.49	83.34	67.75	87.38	10.37	19.63
+mtp_cache1280_d3	S	mtp	3	1280	built-in	code	3	76.34	80.62	64.90	83.51	10.01	18.61
+mtp_cache1280_d3	S	mtp	3	1280	built-in	prose	3	68.66	69.09	60.95	75.94	7.50	14.99
+mtp_cache1280_d3	S	mtp	3	1280	built-in	json	3	76.04	77.28	69.66	81.18	5.86	11.52
+mtp_cache1280_d3	S	mtp	3	1280	built-in	math	3	72.08	71.50	64.81	79.92	7.57	15.11
+mtp_cache1536_d3	S	mtp	3	1536	built-in	code	3	77.50	81.44	67.10	83.97	9.10	16.87
+mtp_cache1536_d3	S	mtp	3	1536	built-in	prose	3	76.17	78.53	70.47	79.51	4.96	9.04
+mtp_cache1536_d3	S	mtp	3	1536	built-in	json	3	79.89	78.30	75.00	86.36	5.85	11.37
+mtp_cache1536_d3	S	mtp	3	1536	built-in	math	3	76.10	76.63	70.69	80.99	5.17	10.31
+mtpfile_Q4_K_nocache_d3	M4	mtp	3	0	Q4_K file	code	3	41.89	38.92	38.10	48.64	5.86	10.54
+mtpfile_Q4_K_nocache_d3	M4	mtp	3	0	Q4_K file	prose	3	44.29	42.92	42.67	47.29	2.60	4.62
+mtpfile_Q4_K_nocache_d3	M4	mtp	3	0	Q4_K file	json	3	41.31	40.23	38.17	45.54	3.80	7.37
+mtpfile_Q4_K_nocache_d3	M4	mtp	3	0	Q4_K file	math	3	51.15	52.44	47.35	53.65	3.34	6.29
+mtpfile_Q4_K_cache1024_d3	M4c	mtp	3	1024	Q4_K file	code	3	65.30	77.26	39.07	79.57	22.75	40.50
+mtpfile_Q4_K_cache1024_d3	M4c	mtp	3	1024	Q4_K file	prose	3	66.85	67.62	63.76	69.17	2.79	5.41
+mtpfile_Q4_K_cache1024_d3	M4c	mtp	3	1024	Q4_K file	json	3	62.31	62.95	58.13	65.85	3.90	7.72
+mtpfile_Q4_K_cache1024_d3	M4c	mtp	3	1024	Q4_K file	math	3	70.12	69.00	66.06	75.31	4.73	9.25
+mtpfile_Q5_K_nocache_d3	M5	mtp	3	0	Q5_K file	code	3	46.89	49.28	39.09	52.28	6.91	13.19
+mtpfile_Q5_K_nocache_d3	M5	mtp	3	0	Q5_K file	prose	3	44.24	44.09	43.45	45.17	0.87	1.72
+mtpfile_Q5_K_nocache_d3	M5	mtp	3	0	Q5_K file	json	3	44.40	43.63	41.43	48.13	3.41	6.70
+mtpfile_Q5_K_nocache_d3	M5	mtp	3	0	Q5_K file	math	3	53.49	54.15	50.35	55.97	2.87	5.62
+mtpfile_Q5_K_cache1024_d3	M5c	mtp	3	1024	Q5_K file	code	3	73.34	75.88	66.43	77.70	6.05	11.27
+mtpfile_Q5_K_cache1024_d3	M5c	mtp	3	1024	Q5_K file	prose	3	60.52	57.15	56.43	67.99	6.47	11.55
+mtpfile_Q5_K_cache1024_d3	M5c	mtp	3	1024	Q5_K file	json	3	64.11	61.70	60.34	70.29	5.39	9.94
+mtpfile_Q5_K_cache1024_d3	M5c	mtp	3	1024	Q5_K file	math	3	67.35	66.07	65.60	70.38	2.64	4.79
+mtpfile_Q6_K_nocache_d3	M6	mtp	3	0	Q6_K file	code	3	47.09	48.07	41.35	51.84	5.31	10.48
+mtpfile_Q6_K_nocache_d3	M6	mtp	3	0	Q6_K file	prose	3	46.78	49.06	41.14	50.14	4.92	9.00
+mtpfile_Q6_K_nocache_d3	M6	mtp	3	0	Q6_K file	json	3	46.25	46.59	45.18	46.98	0.95	1.80
+mtpfile_Q6_K_nocache_d3	M6	mtp	3	0	Q6_K file	math	3	51.19	52.28	47.84	53.43	2.95	5.59
+mtpfile_Q8_0_nocache_d3	M8	mtp	3	0	Q8_0 file	code	3	49.01	50.61	42.43	53.99	5.94	11.56
+mtpfile_Q8_0_nocache_d3	M8	mtp	3	0	Q8_0 file	prose	3	43.00	43.32	40.31	45.37	2.55	5.06
+mtpfile_Q8_0_nocache_d3	M8	mtp	3	0	Q8_0 file	json	3	42.71	42.40	42.13	43.59	0.78	1.46
+mtpfile_Q8_0_nocache_d3	M8	mtp	3	0	Q8_0 file	math	3	50.95	50.04	49.94	52.89	1.68	2.95
+mtp_cache1024_d4	F4	mtp	4	1024	built-in	code	3	79.68	82.19	74.03	82.83	4.91	8.80
+mtp_cache1024_d4	F4	mtp	4	1024	built-in	prose	3	62.11	63.40	59.40	63.52	2.35	4.12
+mtp_cache1024_d4	F4	mtp	4	1024	built-in	json	3	71.58	69.50	67.00	78.23	5.89	11.23
+mtp_cache1024_d4	F4	mtp	4	1024	built-in	math	3	77.34	75.17	72.23	84.61	6.47	12.39
+mtp_nocache_d1	E1	mtp	1	0	built-in	code	3	51.96	51.83	48.87	55.18	3.16	6.31
+mtp_nocache_d1	E1	mtp	1	0	built-in	prose	3	42.81	40.62	39.24	48.58	5.04	9.34
+mtp_nocache_d1	E1	mtp	1	0	built-in	json	3	49.59	49.29	48.10	51.38	1.66	3.29
+mtp_nocache_d1	E1	mtp	1	0	built-in	math	3	52.08	51.79	50.63	53.82	1.61	3.18
+mtp_nocache_d2	E2	mtp	2	0	built-in	code	3	42.69	40.14	36.87	51.06	7.43	14.19
+mtp_nocache_d2	E2	mtp	2	0	built-in	prose	3	50.49	50.65	49.60	51.23	0.82	1.62
+mtp_nocache_d2	E2	mtp	2	0	built-in	json	3	52.37	52.30	49.83	54.99	2.58	5.16
+mtp_nocache_d2	E2	mtp	2	0	built-in	math	3	52.11	51.73	51.49	53.11	0.88	1.62
+mtp_nocache_d4	E4	mtp	4	0	built-in	code	3	46.93	50.03	39.41	51.34	6.54	11.93
+mtp_nocache_d4	E4	mtp	4	0	built-in	prose	3	41.37	43.19	36.95	43.98	3.85	7.03
+mtp_nocache_d4	E4	mtp	4	0	built-in	json	3	34.11	32.70	32.08	37.56	3.00	5.48
+mtp_nocache_d4	E4	mtp	4	0	built-in	math	3	49.06	49.37	42.73	55.09	6.18	12.36
+mtp_nocache_d5	E5	mtp	5	0	built-in	code	3	41.87	42.66	39.99	42.96	1.63	2.96
+mtp_nocache_d5	E5	mtp	5	0	built-in	prose	3	37.64	37.85	36.67	38.41	0.89	1.74
+mtp_nocache_d5	E5	mtp	5	0	built-in	json	3	34.15	34.09	31.02	37.34	3.16	6.32
+mtp_nocache_d5	E5	mtp	5	0	built-in	math	3	51.10	50.94	49.47	52.90	1.72	3.43
+mtp_nocache_d6	E6	mtp	6	0	built-in	code	3	34.37	35.21	30.77	37.12	3.25	6.34
+mtp_nocache_d6	E6	mtp	6	0	built-in	prose	3	37.17	37.20	36.75	37.55	0.40	0.80
+mtp_nocache_d6	E6	mtp	6	0	built-in	json	3	33.51	33.76	31.54	35.25	1.87	3.71
+mtp_nocache_d6	E6	mtp	6	0	built-in	math	3	44.96	44.77	43.21	46.90	1.85	3.69
+mtp_nocache_d7	E7	mtp	7	0	built-in	code	3	47.34	47.04	43.60	51.38	3.90	7.78
+mtp_nocache_d7	E7	mtp	7	0	built-in	prose	3	33.01	31.95	28.92	38.16	4.71	9.24
+mtp_nocache_d7	E7	mtp	7	0	built-in	json	3	29.45	29.45	26.98	31.92	2.47	4.94
+mtp_nocache_d7	E7	mtp	7	0	built-in	math	3	39.28	38.95	35.55	43.34	3.90	7.78
+mtp_cache1024_d1	F1	mtp	1	1024	built-in	code	3	67.62	70.30	59.16	73.41	7.49	14.25
+mtp_cache1024_d1	F1	mtp	1	1024	built-in	prose	3	60.11	58.87	58.39	63.07	2.58	4.68
+mtp_cache1024_d1	F1	mtp	1	1024	built-in	json	3	59.33	59.75	54.44	63.80	4.70	9.37
+mtp_cache1024_d1	F1	mtp	1	1024	built-in	math	3	68.50	69.56	65.08	70.87	3.04	5.80
+mtp_cache1024_d2	F2	mtp	2	1024	built-in	code	3	72.75	76.68	63.33	78.25	8.19	14.91
+mtp_cache1024_d2	F2	mtp	2	1024	built-in	prose	3	64.73	64.14	63.58	66.46	1.53	2.88
+mtp_cache1024_d2	F2	mtp	2	1024	built-in	json	3	67.42	66.34	63.00	72.93	5.05	9.92
+mtp_cache1024_d2	F2	mtp	2	1024	built-in	math	3	69.77	68.07	65.79	75.44	5.04	9.65

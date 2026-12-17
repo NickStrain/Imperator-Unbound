@@ -1,0 +1,30 @@
+config	label	method	depth	cache_mib	mtp_source	peak_vram_mib	cache_budget_mib	component_split
+plain_nocache	A	plain	0	0	-	5119	0	not separated (smi total only)
+plain_cache1024	B	plain	0	1024	-	6167	1024	not separated (smi total only)
+dflash2_nocache_d3	D0	dflash2	3	0	-	5815	0	not separated (smi total only)
+dflash2_cache1024_d3	D	dflash2	3	1024	-	6841	1024	not separated (smi total only)
+mtp_nocache_d3	E3	mtp	3	0	built-in	5691	0	not separated (smi total only)
+mtp_cache1024_d3	F	mtp	3	1024	built-in	6737	1024	not separated (smi total only)
+mtp_cache1792_d3	G	mtp	3	1792	built-in	7505	1792	not separated (smi total only)
+mtp_cache2048_d3	G2	mtp	3	2048	built-in	7761	2048	not separated (smi total only)
+mtp_cache1280_d3	S	mtp	3	1280	built-in	6993	1280	not separated (smi total only)
+mtp_cache1536_d3	S	mtp	3	1536	built-in	7249	1536	not separated (smi total only)
+mtpfile_Q4_K_nocache_d3	M4	mtp	3	0	Q4_K file	6671	0	not separated (smi total only)
+mtpfile_Q4_K_cache1024_d3	M4c	mtp	3	1024	Q4_K file	7717	1024	not separated (smi total only)
+mtpfile_Q5_K_nocache_d3	M5	mtp	3	0	Q5_K file	6773	0	not separated (smi total only)
+mtpfile_Q5_K_cache1024_d3	M5c	mtp	3	1024	Q5_K file	7801	1024	not separated (smi total only)
+mtpfile_Q6_K_nocache_d3	M6	mtp	3	0	Q6_K file	6883	0	not separated (smi total only)
+mtpfile_Q8_0_nocache_d3	M8	mtp	3	0	Q8_0 file	7081	0	not separated (smi total only)
+mtp_cache1024_d4	F4	mtp	4	1024	built-in	6741	1024	not separated (smi total only)
+mtp_nocache_d1	E1	mtp	1	0	built-in	5689	0	not separated (smi total only)
+mtp_nocache_d2	E2	mtp	2	0	built-in	5691	0	not separated (smi total only)
+mtp_nocache_d4	E4	mtp	4	0	built-in	5693	0	not separated (smi total only)
+mtp_nocache_d5	E5	mtp	5	0	built-in	5695	0	not separated (smi total only)
+mtp_nocache_d6	E6	mtp	6	0	built-in	5697	0	not separated (smi total only)
+mtp_nocache_d7	E7	mtp	7	0	built-in	5699	0	not separated (smi total only)
+mtp_cache1024_d1	F1	mtp	1	1024	built-in	6735	1024	not separated (smi total only)
+mtp_cache1024_d2	F2	mtp	2	1024	built-in	6737	1024	not separated (smi total only)
+mtpfile_Q4_K_file	Q4_K	mtp	3	0	Q4_K file	file bytes	1505 MiB	measured on disk
+mtpfile_Q5_K_file	Q5_K	mtp	3	0	Q5_K file	file bytes	1607 MiB	measured on disk
+mtpfile_Q6_K_file	Q6_K	mtp	3	0	Q6_K file	file bytes	1716 MiB	measured on disk
+mtpfile_Q8_0_file	Q8_0	mtp	3	0	Q8_0 file	file bytes	1914 MiB	measured on disk

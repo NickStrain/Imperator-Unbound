@@ -1,0 +1,53 @@
+config	method	depth	cache_mib	workload	decode_tps_mean	decode_tps_sd	decode_tps_min	decode_tps_max	prefill_tps_mean	proposed_draft_tokens	accepted_draft_tokens	acceptance_pct	accepted_per_block	committed_per_block	peak_vram_mib	n_requests
+dflash2_cache1024_d1	dflash2	1	1024	code	57.35	4.6	53.4	62.41	104.9	72	54	75.0	0.75	1.75	6847	3
+dflash2_cache1024_d1	dflash2	1	1024	prose	51.91	2.89	49.52	55.12	92.8	83	43	51.8	0.518	1.518	6847	3
+dflash2_cache1024_d1	dflash2	1	1024	json	52.76	2.46	50.57	55.42	99.6	75	51	68.0	0.68	1.68	6847	3
+dflash2_cache1024_d1	dflash2	1	1024	math	59.46	4.7	54.58	63.95	174.9	71	55	77.5	0.775	1.775	6847	3
+dflash2_cache1024_d2	dflash2	2	1024	code	63.56	9.57	52.78	71.04	105.4	104	74	71.2	1.423	2.423	6861	3
+dflash2_cache1024_d2	dflash2	2	1024	prose	51.68	2.01	49.39	53.15	111.6	138	57	41.3	0.826	1.826	6861	3
+dflash2_cache1024_d2	dflash2	2	1024	json	63.44	5.5	57.79	68.77	106.8	32	25	78.1	1.562	2.562	6861	3
+dflash2_cache1024_d2	dflash2	2	1024	math	63.66	4.38	59.58	68.29	171.0	106	73	68.9	1.377	2.377	6861	3
+dflash2_cache1024_d3	dflash2	3	1024	code	63.51	6.26	57.32	69.85	106.3	146	78	53.4	1.603	2.603	6841	3
+dflash2_cache1024_d3	dflash2	3	1024	prose	56.92	4.83	51.68	61.18	97.6	166	71	42.8	1.283	2.283	6841	3
+dflash2_cache1024_d3	dflash2	3	1024	json	63.35	3.21	59.73	65.85	109.0	45	26	57.8	1.733	2.733	6841	3
+dflash2_cache1024_d3	dflash2	3	1024	math	66.32	3.87	62.39	70.12	174.2	139	80	57.6	1.727	2.727	6841	3
+dflash2_nocache_d1	dflash2	1	2048	code	51.65	3.12	48.17	54.18	117.7	67	60	89.6	0.896	1.896	5801	3
+dflash2_nocache_d1	dflash2	1	2048	prose	40.22	0.97	39.15	41.06	100.1	84	42	50.0	0.5	1.5	5801	3
+dflash2_nocache_d1	dflash2	1	2048	json	41.5	2.49	38.66	43.28	92.9	78	49	62.8	0.628	1.628	5801	3
+dflash2_nocache_d1	dflash2	1	2048	math	45.59	3.55	42.64	49.54	148.7	71	55	77.5	0.775	1.775	5801	3
+dflash2_nocache_d2	dflash2	2	2048	code	42.8	1.93	41.37	45.0	101.3	123	65	52.8	1.057	2.057	5815	3
+dflash2_nocache_d2	dflash2	2	2048	prose	35.4	1.0	34.78	36.56	84.9	148	52	35.1	0.703	1.703	5815	3
+dflash2_nocache_d2	dflash2	2	2048	json	47.61	2.99	45.55	51.05	87.1	32	25	78.1	1.562	2.562	5815	3
+dflash2_nocache_d2	dflash2	2	2048	math	48.23	4.11	43.56	51.29	158.6	106	73	68.9	1.377	2.377	5815	3
+dflash2_nocache_d3	dflash2	3	2048	code	38.65	4.95	33.76	43.66	80.1	159	73	45.9	1.377	2.377	5815	3
+dflash2_nocache_d3	dflash2	3	2048	prose	33.44	1.14	32.53	34.71	96.0	213	56	26.3	0.789	1.789	5815	3
+dflash2_nocache_d3	dflash2	3	2048	json	39.7	1.12	38.8	40.95	108.7	174	68	39.1	1.172	2.172	5815	3
+dflash2_nocache_d3	dflash2	3	2048	math	43.6	2.3	40.96	45.06	158.5	156	75	48.1	1.442	2.442	5815	3
+dflash2_nocache_d4	dflash2	4	2048	code	34.08	3.67	31.66	38.3	110.7	223	71	31.8	1.274	2.274	5817	3
+dflash2_nocache_d4	dflash2	4	2048	prose	31.13	1.73	29.43	32.88	79.6	245	64	26.1	1.045	2.045	5817	3
+dflash2_nocache_d4	dflash2	4	2048	json	28.22	1.02	27.33	29.34	92.3	273	58	21.2	0.85	1.85	5817	3
+dflash2_nocache_d4	dflash2	4	2048	math	43.64	4.4	39.29	48.08	159.0	173	83	48.0	1.919	2.919	5817	3
+dflash2_nocache_d5	dflash2	5	2048	code	31.05	2.23	28.87	33.32	109.2	285	69	24.2	1.211	2.211	5819	3
+dflash2_nocache_d5	dflash2	5	2048	prose	24.59	0.15	24.5	24.77	79.1	347	55	15.9	0.793	1.793	5819	3
+dflash2_nocache_d5	dflash2	5	2048	json	26.34	1.94	24.26	28.11	90.6	319	63	19.7	0.987	1.987	5819	3
+dflash2_nocache_d5	dflash2	5	2048	math	42.04	3.51	38.71	45.71	144.4	202	86	42.6	2.129	3.129	5819	3
+dflash2_nocache_d6	dflash2	6	2048	code	36.41	3.5	32.48	39.2	90.5	244	85	34.8	2.09	3.09	5821	3
+dflash2_nocache_d6	dflash2	6	2048	prose	24.96	1.53	23.21	26.06	83.6	368	64	17.4	1.043	2.043	5821	3
+dflash2_nocache_d6	dflash2	6	2048	json	28.54	1.09	27.6	29.73	91.7	327	72	22.0	1.321	2.321	5821	3
+dflash2_nocache_d6	dflash2	6	2048	math	32.93	1.42	31.54	34.39	162.4	276	79	28.6	1.717	2.717	5821	3
+dflash2_nocache_d7	dflash2	7	2048	code	23.42	0.94	22.46	24.35	90.8	404	68	16.8	1.178	2.178	5823	3
+dflash2_nocache_d7	dflash2	7	2048	prose	23.6	1.12	22.42	24.65	81.3	419	64	15.3	1.069	2.069	5823	3
+dflash2_nocache_d7	dflash2	7	2048	json	24.81	1.3	23.79	26.28	87.8	386	69	17.9	1.251	2.251	5823	3
+dflash2_nocache_d7	dflash2	7	2048	math	33.75	2.41	31.02	35.58	146.8	286	85	29.7	2.08	3.08	5823	3
+plain_cache	plain		2048	code	53.79	2.52	50.9	55.5	163.2						7191	3
+plain_cache	plain		2048	prose	52.83	2.07	51.25	55.18	121.0						7191	3
+plain_cache	plain		2048	json	52.68	1.39	51.4	54.16	129.8						7191	3
+plain_cache	plain		2048	math	52.34	1.13	51.45	53.61	203.6						7191	3
+plain_cache1024	plain		1024	code	49.82	2.24	47.31	51.62	132.1						6167	3
+plain_cache1024	plain		1024	prose	48.92	1.17	47.99	50.23	115.4						6167	3
+plain_cache1024	plain		1024	json	47.67	1.75	45.68	48.97	118.4						6167	3
+plain_cache1024	plain		1024	math	48.14	2.51	45.74	50.74	171.7						6167	3
+plain_nocache	plain		2048	code	36.21	4.69	32.76	41.55	77.9						5119	3
+plain_nocache	plain		2048	prose	41.22	1.86	39.07	42.34	89.7						5119	3
+plain_nocache	plain		2048	json	41.43	0.86	40.64	42.35	111.4						5119	3
+plain_nocache	plain		2048	math	41.79	0.47	41.29	42.22	185.7						5119	3

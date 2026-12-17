@@ -38,8 +38,19 @@ def load_bench(path: Path) -> dict:
     return out
 
 
+NOTES = {
+    "A_cpu_moe_ncmoe41": "-ncmoe 41 replaces --cpu-moe (not in b13361). Engine b13361. Median of 3 llama-bench repeats. GPU stats use model-resident samples only.",
+    "B_ncmoe24": "First value tried in the 40..24 list; loads. Engine b13361. Median of 3. GPU stats use model-resident samples only (stray idle logger rows excluded).",
+    "C_server_A": "Server config A (-ncmoe 41). code/prose 400 tokens via /completion ignore_eos, cache_prompt=false, 1 warm-up. TTFT = prompt eval + first token, 16000-token prompt. Prompts are short placeholders.",
+}
+MODEL_RESIDENT_MIB = 500  # a sample counts toward a run only while the model is loaded in VRAM
+
+
 def smi_stats(path: Path) -> dict:
-    rows = list(csv.DictReader(open(path)))
+    all_rows = list(csv.DictReader(open(path)))
+    rows = [r for r in all_rows if float(r["memory.used"]) > MODEL_RESIDENT_MIB]
+    if not rows:
+        raise SystemExit(f"no samples with the model resident in {path}")
     def col(k):
         vals = []
         for r in rows:
@@ -56,6 +67,8 @@ def smi_stats(path: Path) -> dict:
     capped = any(int(x, 16) & (0x4 | 0x8 | 0x20 | 0x40 | 0x80) for x in reasons)
     return {
         "samples": len(rows),
+        "samples_total_in_file": len(all_rows),
+        "samples_excluded_model_not_resident": len(all_rows) - len(rows),
         "peak_vram_mib": max(col("memory.used")),
         "median_gpu_clock_mhz_busy": statistics.median(busy_clk),
         "max_gpu_clock_mhz": max(clk),
@@ -150,6 +163,7 @@ def main() -> int:
             "median_gpu_clock_mhz": f"{smi['median_gpu_clock_mhz_busy']:.0f}",
             "median_power_w": f"{smi['median_power_w']:.1f}",
             "throttled": "y" if smi["throttled"] else "n",
+            "notes": NOTES[key],
         })
 
     server_summary = server["summary"]
@@ -163,13 +177,14 @@ def main() -> int:
         "median_gpu_clock_mhz": f"{smi_c['median_gpu_clock_mhz_busy']:.0f}",
         "median_power_w": f"{smi_c['median_power_w']:.1f}",
         "throttled": "y" if smi_c["throttled"] else "n",
+        "notes": NOTES["C_server_A"],
     })
     points["runs"]["C_server_A"] = {"label": tsv_rows[-1]["config"], "server": server_summary, "smi": smi_c}
     points["runs"]["C_server_A"]["decode_from_server_tok_s"] = {
         "code": server_summary["code_tok_s"], "prose": server_summary["prose_tok_s"]}
 
     cols = ["run", "config", "pp512", "pp4096", "tg128", "code_tok_s", "prose_tok_s", "ttft_16k_s",
-            "peak_vram_mib", "median_gpu_clock_mhz", "median_power_w", "throttled"]
+            "peak_vram_mib", "median_gpu_clock_mhz", "median_power_w", "throttled", "notes"]
     tsv_path = RES / "baseline.tsv"
     with tsv_path.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, delimiter="\t")

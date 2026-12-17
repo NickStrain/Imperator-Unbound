@@ -65,6 +65,7 @@ def read_meta(path: str) -> dict:
     return {
         "architecture": arch,
         "block_count": field("block_count"),
+        "nextn_predict_layers": field("nextn_predict_layers") or 0,
         "n_expert": field("expert_count"),
         "n_expert_used": field("expert_used_count"),
         "embedding_length": field("embedding_length"),
@@ -84,7 +85,11 @@ def main() -> int:
         raise SystemExit(f"no GGUF shards match {args.glob}")
     meta = read_meta(shards[0])
     n_layers, n_exp, n_used = meta["block_count"], meta["n_expert"], meta["n_expert_used"]
-    ncmoe_values = args.ncmoe or [n_layers]
+    # The trailing nextn (MTP) block is not run by the decoder; llama.cpp reports its tensors as
+    # "unused" and creates no buffers for them. Decode uses blocks [0, decoder_layers).
+    decoder_layers = n_layers - meta["nextn_predict_layers"]
+    meta["decoder_layers"] = decoder_layers
+    ncmoe_values = args.ncmoe or [decoder_layers]
 
     groups = defaultdict(lambda: {"bytes": 0, "params": 0, "tensors": 0})
     # per-layer routed-expert bytes/params, for the -ncmoe split
@@ -106,6 +111,9 @@ def main() -> int:
                 params *= int(d)
             nbytes = int(t.n_bytes)
             g = group_of(name)
+            m_blk = re.search(r"blk\.(\d+)\.", name)
+            if m_blk and int(m_blk.group(1)) >= decoder_layers:
+                g = "mtp_block"          # whole nextn block: not on the decode path
             groups[g]["bytes"] += nbytes
             groups[g]["params"] += params
             groups[g]["tensors"] += 1
@@ -115,7 +123,7 @@ def main() -> int:
             if name in LOOKUP or name.startswith("per_layer_token_embd"):
                 lookup_bytes += nbytes
                 continue
-            if g == "mtp_head":
+            if g == "mtp_block":
                 mtp_bytes += nbytes
                 continue
             if len(t.shape) < 2:          # norms, biases, ssm_a, ssm_dt.bias: negligible, not matmuls
@@ -139,12 +147,13 @@ def main() -> int:
     flops_per_token = 2 * active_params
 
     splits = {}
-    for n in ncmoe_values:
-        n = min(max(n, 0), n_layers)
+    for requested in ncmoe_values:
+        n = min(max(requested, 0), decoder_layers)   # -ncmoe above decoder_layers is the same as all of them
         cpu_bytes = sum(routed_layer_bytes[l] * frac for l in range(n))
         gpu_bytes = active_bytes - cpu_bytes
-        splits[str(n)] = {
-            "ncmoe": n,
+        splits[str(requested)] = {
+            "ncmoe": requested,
+            "decoder_layers_on_cpu": n,
             "gpu_bytes_per_token": int(gpu_bytes),
             "cpu_bytes_per_token": int(cpu_bytes),
             "gpu_gib_per_token": gpu_bytes / 2**30,
