@@ -1,0 +1,69 @@
+{
+  "tool": "tools/roofline_bench.py",
+  "source": "tools/roofline_kernels.cu",
+  "measured_at_unix": 1797396959,
+  "runtime_s": 8.3,
+  "hardware": {
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "compute_capability": "8.9",
+    "vram_total_mib": 7808,
+    "vram_free_at_start_mib": 7665,
+    "omp_threads": 16,
+    "probe_sizes_bytes": {
+      "vram": 1073741824,
+      "pcie_h2d": 1073741824,
+      "ram": 2147483648,
+      "gemm_n": 8192
+    },
+    "vram_read_gbps": {
+      "median": 218.3282,
+      "min": 218.3192,
+      "max": 225.0936,
+      "unit": "GB/s",
+      "repeats": 3
+    },
+    "pcie_h2d_gbps": {
+      "median": 12.9302,
+      "min": 12.8684,
+      "max": 13.0181,
+      "unit": "GB/s",
+      "repeats": 3
+    },
+    "ram_read_gbps": {
+      "median": 40.0436,
+      "min": 39.9571,
+      "max": 40.1364,
+      "unit": "GB/s",
+      "repeats": 3
+    },
+    "fp16_tensor_tflops": {
+      "median": 29.5395,
+      "min": 29.0965,
+      "max": 29.6917,
+      "unit": "TFLOP/s",
+      "repeats": 3
+    }
+  },
+  "gpu_state_before": {
+    "clocks.sm": "210",
+    "clocks.max.sm": "3105",
+    "power.draw": "1.63",
+    "power.limit": "[N/A]",
+    "temperature.gpu": "48",
+    "pstate": "P8",
+    "memory.used": "41",
+    "memory.total": "8188",
+    "utilization.gpu": "0"
+  },
+  "gpu_state_after": {
+    "clocks.sm": "2610",
+    "clocks.max.sm": "3105",
+    "power.draw": "42.01",
+    "power.limit": "[N/A]",
+    "temperature.gpu": "62",
+    "pstate": "P0",
+    "memory.used": "41",
+    "memory.total": "8188",
+    "utilization.gpu": "100"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "tool": "tools/model_bytes.py",
+  "shards": [
+    "Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+    "Qwen4-35B-A3B-UD-IQ1_S-00002-of-00002.gguf"
+  ],
+  "meta": {
+    "architecture": "qwen4exp",
+    "block_count": 41,
+    "n_expert": 256,
+    "n_expert_used": 8,
+    "embedding_length": 2048
+  },
+  "total_bytes": 21261327872,
+  "total_gib": 19.801154613494873,
+  "total_params": 56376690560,
+  "groups": {
+    "ngram_table": {
+      "bytes": 11520258048,
+      "gib": 10.729076385498047,
+      "params": 20480458752,
+      "tensors": 1
+    },
+    "routed_experts": {
+      "bytes": 7851737088,
+      "gib": 7.3125,
+      "params": 33017561088,
+      "tensors": 123
+    },
+    "attention_linear": {
+      "bytes": 806002176,
+      "gib": 0.750648021697998,
+      "params": 1325873024,
+      "tensors": 320
+    },
+    "token_emb_output": {
+      "bytes": 572129280,
+      "gib": 0.5328369140625,
+      "params": 1017118720,
+      "tensors": 2
+    },
+    "other": {
+      "bytes": 415436800,
+      "gib": 0.3869056701660156,
+      "params": 394018816,
+      "tensors": 296
+    },
+    "shared_experts": {
+      "bytes": 88612864,
+      "gib": 0.08252716064453125,
+      "params": 129058816,
+      "tensors": 164
+    },
+    "mtp_head": {
+      "bytes": 7151616,
+      "gib": 0.00666046142578125,
+      "params": 12601344,
+      "tensors": 6
+    }
+  },
+  "lookup_bytes_excluded": 11806322688,
+  "mtp_bytes_excluded": 7151616,
+  "active_per_token": {
+    "params": 3388506112.0,
+    "params_fixed": 2356707328,
+    "params_routed": 1031798784.0,
+    "bytes": 1838272512.0,
+    "gib": 1.7120246887207031,
+    "routed_fraction": 0.03125
+  },
+  "flops_per_token": 6777012224.0,
+  "gflop_per_token": 6.777012224,
+  "bytes_per_token_by_ncmoe": {
+    "41": {
+      "ncmoe": 41,
+      "gpu_bytes_per_token": 1592905728,
+      "cpu_bytes_per_token": 245366784,
+      "gpu_gib_per_token": 1.4835090637207031,
+      "cpu_gib_per_token": 0.228515625,
+      "routed_experts_on_cpu_gib": 7.3125
+    },
+    "40": {
+      "ncmoe": 40,
+      "gpu_bytes_per_token": 1607061504,
+      "cpu_bytes_per_token": 231211008,
+      "gpu_gib_per_token": 1.4966926574707031,
+      "cpu_gib_per_token": 0.21533203125,
+      "routed_experts_on_cpu_gib": 6.890625
+    },
+    "36": {
+      "ncmoe": 36,
+      "gpu_bytes_per_token": 1634062336,
+      "cpu_bytes_per_token": 204210176,
+      "gpu_gib_per_token": 1.5218391418457031,
+      "cpu_gib_per_token": 0.190185546875,
+      "routed_experts_on_cpu_gib": 6.0859375
+    },
+    "32": {
+      "ncmoe": 32,
+      "gpu_bytes_per_token": 1661063168,
+      "cpu_bytes_per_token": 177209344,
+      "gpu_gib_per_token": 1.5469856262207031,
+      "cpu_gib_per_token": 0.1650390625,
+      "routed_experts_on_cpu_gib": 5.28125
+    },
+    "28": {
+      "ncmoe": 28,
+      "gpu_bytes_per_token": 1684393984,
+      "cpu_bytes_per_token": 153878528,
+      "gpu_gib_per_token": 1.5687141418457031,
+      "cpu_gib_per_token": 0.143310546875,
+      "routed_experts_on_cpu_gib": 4.5859375
+    },
+    "24": {
+      "ncmoe": 24,
+      "gpu_bytes_per_token": 1707724800,
+      "cpu_bytes_per_token": 130547712,
+      "gpu_gib_per_token": 1.5904426574707031,
+      "cpu_gib_per_token": 0.12158203125,
+      "routed_experts_on_cpu_gib": 3.890625
+    }
+  },
+  "notes": [
+    "Active bytes use stored (quantised) sizes; the IQ1 experts are ~1.8 bpw in the stored file.",
+    "Lookups (token_embd, per_layer_token_embd) excluded from FLOPs and bytes per token.",
+    "MTP head (nextn.*) excluded: not used in the normal decode path."
+  ]
+}

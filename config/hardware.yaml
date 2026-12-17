@@ -1,0 +1,21 @@
+# Hardware and environment under test. Values marked VERIFIED were read from
+# this machine; TODO values still need to be filled in before the baseline run.
+gpu:
+  model: NVIDIA GeForce RTX 4060 Laptop GPU          # VERIFIED (nvidia-smi)
+  arch: Ada, compute capability 8.9                    # VERIFIED (llama-bench)
+  vram_mib: 7807                                       # VERIFIED (llama-bench: 7807 MiB usable)
+  driver: 595.112.07                                   # VERIFIED (nvidia-smi)
+  cuda_toolkit: 12.4.131                               # VERIFIED (nvcc)
+  power_limit_w: 90                                    # VERIFIED (nvidia-smi max_limit)
+cpu:
+  model: AMD Ryzen 9 8945HS w/ Radeon 780M Graphics   # VERIFIED (lscpu)
+  logical_cpus: 16                                     # VERIFIED (lscpu)
+ram:
+  total_gb: 14                                         # VERIFIED (free -h: 14Gi)
+  type_and_speed: TODO                                 # needs dmidecode (sudo)
+os:
+  name: Ubuntu (kernel 7.0.0-48-generic)               # VERIFIED (uname)
+power:
+  mode: TODO                                           # AC state and Linux power profile
+  note: Other apps were using ~9 GB RAM at snapshot time; close them before the run.
+notes: ""

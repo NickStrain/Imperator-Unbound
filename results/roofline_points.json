@@ -1,0 +1,223 @@
+{
+  "ceilings": {
+    "fp16_tensor_gflops": 29539.5,
+    "vram_bw_gbps": 218.3282,
+    "ram_bw_gbps": 40.0436,
+    "pcie_h2d_gbps": 12.9302
+  },
+  "flops_per_token_gflop": 6.777012224,
+  "weight_bytes_touched_per_prefill_ubatch_gib": 8.798999309539795,
+  "runs": {
+    "A_cpu_moe_ncmoe41": {
+      "label": "A: -ncmoe 41 (all experts in RAM)",
+      "decode": {
+        "ai_flop_per_byte": 3.6866200086007703,
+        "achieved_gflops": 267.40938143825923,
+        "tg128_tok_s": 39.4583,
+        "gpu_bytes_per_token": 1592905728,
+        "cpu_bytes_per_token": 245366784,
+        "t_gpu_ms": 7.295922963684948,
+        "t_ram_ms": 6.127490635207623,
+        "t_pred_ms": 13.423413598892571,
+        "tok_s_pred": 74.49669881903213,
+        "efficiency_pct": 52.96650808091827,
+        "measured_ms_per_token": 25.343210427210497,
+        "share_gpu_pct": 54.35221756324978,
+        "share_ram_pct": 45.64778243675022
+      },
+      "prefill": {
+        "pp512_tok_s": 389.051,
+        "pp4096_tok_s": 808.576,
+        "ai_flop_per_byte_ubatch512": 367.26122327301505,
+        "achieved_gflops_pp512": 2636.6033827594238,
+        "achieved_gflops_pp4096": 5479.729436033024,
+        "pct_of_fp16_peak_pp512": 8.925687241691374
+      },
+      "bench_ci": {
+        "pp512": {
+          "median": 389.051,
+          "min": 333.667,
+          "max": 503.781
+        },
+        "pp4096": {
+          "median": 808.576,
+          "min": 757.974,
+          "max": 809.242
+        },
+        "tg128": {
+          "median": 39.4583,
+          "min": 39.0284,
+          "max": 40.0617
+        }
+      },
+      "smi": {
+        "samples": 49,
+        "peak_vram_mib": 2427.0,
+        "median_gpu_clock_mhz_busy": 2580.0,
+        "max_gpu_clock_mhz": 2595.0,
+        "median_power_w": 48.12,
+        "max_power_w": 57.88,
+        "max_temp_c": 84.0,
+        "throttle_reasons_seen": [
+          "0x0000000000000000",
+          "0x0000000000000001",
+          "0x0000000000000004",
+          "0x0000000000000024"
+        ],
+        "throttled": true
+      }
+    },
+    "B_ncmoe24": {
+      "label": "B: -ncmoe 24",
+      "decode": {
+        "ai_flop_per_byte": 3.6866200086007703,
+        "achieved_gflops": 337.01065238118395,
+        "tg128_tok_s": 49.7285,
+        "gpu_bytes_per_token": 1707724800,
+        "cpu_bytes_per_token": 130547712,
+        "t_gpu_ms": 7.8218242077752675,
+        "t_ram_ms": 3.2601392482194407,
+        "t_pred_ms": 11.081963455994707,
+        "tok_s_pred": 90.23671698349243,
+        "efficiency_pct": 55.10894197214327,
+        "measured_ms_per_token": 20.109192917542256,
+        "share_gpu_pct": 70.58157373316466,
+        "share_ram_pct": 29.418426266835343
+      },
+      "prefill": {
+        "pp512_tok_s": 855.889,
+        "pp4096_tok_s": 1111.61,
+        "ai_flop_per_byte_ubatch512": 367.26122327301505,
+        "achieved_gflops_pp512": 5800.370215387135,
+        "achieved_gflops_pp4096": 7533.39455832064,
+        "pct_of_fp16_peak_pp512": 19.635979672598168
+      },
+      "bench_ci": {
+        "pp512": {
+          "median": 855.889,
+          "min": 486.796,
+          "max": 967.795
+        },
+        "pp4096": {
+          "median": 1111.61,
+          "min": 1111.24,
+          "max": 1114.52
+        },
+        "tg128": {
+          "median": 49.7285,
+          "min": 48.3302,
+          "max": 49.7453
+        }
+      },
+      "smi": {
+        "samples": 306,
+        "peak_vram_mib": 5499.0,
+        "median_gpu_clock_mhz_busy": 2580.0,
+        "max_gpu_clock_mhz": 2595.0,
+        "median_power_w": 45.120000000000005,
+        "max_power_w": 65.86,
+        "max_temp_c": 88.0,
+        "throttle_reasons_seen": [
+          "0x0000000000000000",
+          "0x0000000000000001",
+          "0x0000000000000004",
+          "0x0000000000000020",
+          "0x0000000000000024"
+        ],
+        "throttled": true
+      }
+    },
+    "C_server_A": {
+      "label": "A: llama-server -ncmoe 41, -c 32768 --jinja --reasoning-budget 0 --temp 0.2",
+      "server": {
+        "code_tok_s": {
+          "median": 38.59343470542182,
+          "min": 37.824863676442135,
+          "max": 39.37882907298486,
+          "values": [
+            37.824863676442135,
+            38.59343470542182,
+            39.37882907298486
+          ]
+        },
+        "prose_tok_s": {
+          "median": 35.075171630990205,
+          "min": 34.81066054231694,
+          "max": 36.36147571818927,
+          "values": [
+            35.075171630990205,
+            36.36147571818927,
+            34.81066054231694
+          ]
+        },
+        "code_predicted_n": [
+          400,
+          400,
+          400
+        ],
+        "prose_predicted_n": [
+          400,
+          400,
+          400
+        ],
+        "long_prompt_tokens": 16000,
+        "ttft_16k_s": {
+          "median": 28.719839,
+          "min": 28.570618,
+          "max": 31.919351,
+          "values": [
+            31.919351,
+            28.570618,
+            28.719839
+          ]
+        },
+        "prefill_16k_tok_s": {
+          "median": 557.1062065182958,
+          "min": 501.2633402622547,
+          "max": 560.0159072518454,
+          "values": [
+            501.2633402622547,
+            560.0159072518454,
+            557.1062065182958
+          ]
+        }
+      },
+      "smi": {
+        "samples": 176,
+        "peak_vram_mib": 3035.0,
+        "median_gpu_clock_mhz_busy": 2580.0,
+        "max_gpu_clock_mhz": 2595.0,
+        "median_power_w": 47.365,
+        "max_power_w": 59.54,
+        "max_temp_c": 88.0,
+        "throttle_reasons_seen": [
+          "0x0000000000000000",
+          "0x0000000000000001"
+        ],
+        "throttled": false
+      },
+      "decode_from_server_tok_s": {
+        "code": {
+          "median": 38.59343470542182,
+          "min": 37.824863676442135,
+          "max": 39.37882907298486,
+          "values": [
+            37.824863676442135,
+            38.59343470542182,
+            39.37882907298486
+          ]
+        },
+        "prose": {
+          "median": 35.075171630990205,
+          "min": 34.81066054231694,
+          "max": 36.36147571818927,
+          "values": [
+            35.075171630990205,
+            36.36147571818927,
+            34.81066054231694
+          ]
+        }
+      }
+    }
+  }
+}

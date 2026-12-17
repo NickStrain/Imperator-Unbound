@@ -1,0 +1,22 @@
+# Model and engine under test.
+model:
+  name: Qwen4-35B-A3B
+  repo: unsloth/Qwen4-35B-A3B-GGUF
+  quant: UD-IQ1_S
+  files:                                  # downloaded; sha256 recorded below
+    - path: models/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf
+      size_gib: 9.08
+      sha256: 4356054864a5999aabbf931e13198f0c05bc3e9a65f95ab625caa412a2ce25ee
+    - path: models/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00002-of-00002.gguf
+      size_gib: 10.73
+      sha256: 419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4
+  architecture: qwen4exp
+  total_gib: 19.80
+engine:
+  repo: https://github.com/ggml-org/llama.cpp
+  path: llama.cpp                         # gitignored clone
+  tag: b13361
+  commit: 96ffc6887ffc1661383339799b5ec9133230cc09   # VERIFIED (git rev-parse)
+  build_flags: -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=89 -DCMAKE_BUILD_TYPE=Release -DLLAMA_CURL=OFF
+  built: llama-bench and llama-server both built
+  note: "b12191 cannot load qwen4exp (unknown pre-tokenizer 'qwen4'); superseded. Old checkout kept in llama.cpp-b12191-unused/ (gitignored)."

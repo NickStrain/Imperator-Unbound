@@ -1,0 +1,4 @@
+run	config	pp512	pp4096	tg128	code_tok_s	prose_tok_s	ttft_16k_s	peak_vram_mib	median_gpu_clock_mhz	median_power_w	throttled
+A_cpu_moe_ncmoe41	A: -ncmoe 41 (all experts in RAM)	389.05	808.58	39.46	-	-	-	2427	2580	48.1	y
+B_ncmoe24	B: -ncmoe 24	855.89	1111.61	49.73	-	-	-	5499	2580	45.1	y
+C_server_A	A: llama-server -ncmoe 41, -c 32768 --jinja --reasoning-budget 0 --temp 0.2	-	-	-	38.59	35.08	28.72	3035	2580	47.4	n

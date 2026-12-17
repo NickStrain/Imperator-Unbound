@@ -1,0 +1,1 @@
+Write a Python function that parses ISO-8601 timestamps with an optional UTC offset and returns a datetime. Include type hints and a docstring. (placeholder: replace with the fixed code prompt)
