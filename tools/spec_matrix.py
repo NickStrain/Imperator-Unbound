@@ -59,6 +59,12 @@ def configs():
     for mib in (1280, 1536, 1792, 2048):
         c[f"mtp_cache{mib}_d3"] = ["--spec-type", "draft-mtp", "--spec-draft-n-max", "3", "--moe-cache-mib", str(mib)]
     c["mtp_cache1024_d4"] = ["--spec-type", "draft-mtp", "--spec-draft-n-max", "4", "--moe-cache-mib", "1024"]
+    # depth extension: 5 and 6 with the 1 GB cache, depth 8 with and without it
+    c["mtp_cache1024_d7"] = ["--spec-type", "draft-mtp", "--spec-draft-n-max", "7", "--moe-cache-mib", "1024"]
+    c["mtp_cache1024_d5"] = ["--spec-type", "draft-mtp", "--spec-draft-n-max", "5", "--moe-cache-mib", "1024"]
+    c["mtp_cache1024_d6"] = ["--spec-type", "draft-mtp", "--spec-draft-n-max", "6", "--moe-cache-mib", "1024"]
+    c["mtp_nocache_d8"] = ["--spec-type", "draft-mtp", "--spec-draft-n-max", "8"]
+    c["mtp_cache1024_d8"] = ["--spec-type", "draft-mtp", "--spec-draft-n-max", "8", "--moe-cache-mib", "1024"]
     # standalone MTP files (-md), depth 3, with and without the 1 GB cache
     for q in ("Q4_K", "Q5_K", "Q6_K", "Q8_0"):
         mf = str(ROOT / "models" / "mtp" / f"mtp-Qwen4-35B-A3B-{q}.gguf")
@@ -68,8 +74,11 @@ def configs():
     return c
 
 
+RUN_SUFFIX = os.environ.get("RUN_SUFFIX", "")  # e.g. "__rerun20261217": keeps earlier raw results intact
+
+
 def start(tag, extra):
-    log = open(OUT / f"{tag}.server.log", "w")
+    log = open(OUT / f"{tag}{RUN_SUFFIX}.server.log", "w")
     p = subprocess.Popen([str(BIN)] + BASE + extra, stdout=log, stderr=subprocess.STDOUT, cwd=ROOT)
     for _ in range(150):
         try:
@@ -102,7 +111,7 @@ def complete(prompt):
 
 def run(tag, extra):
     smi = subprocess.Popen([sys.executable, str(ROOT / "tools" / "smi_logger.py"),
-                            "--out", str(OUT / f"{tag}.smi.csv")], cwd=ROOT)
+                            "--out", str(OUT / f"{tag}{RUN_SUFFIX}.smi.csv")], cwd=ROOT)
     time.sleep(2)
     p = start(tag, extra)
     res = {"tag": tag, "args": extra, "prompts": {}}
@@ -128,7 +137,7 @@ def run(tag, extra):
             smi.wait(timeout=20)
         except subprocess.TimeoutExpired:
             smi.kill()
-    (OUT / f"{tag}.json").write_text(json.dumps(res, indent=1))
+    (OUT / f"{tag}{RUN_SUFFIX}.json").write_text(json.dumps(res, indent=1))
     return res
 
 

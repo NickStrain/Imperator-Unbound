@@ -5,6 +5,8 @@ Unsloth repository hashes), `-ncmoe 24`, `-c 4096`, `-np 1`, `-b 2048 -ub 512`, 
 cache_prompt off. Four prompts (code, prose, JSON, math), 3 requests each. Engine: llama.cpp b13361 (pinned).
 All numbers come from `results/mtp_*.tsv` (built by `tools/make_mtp_report.py` from the raw JSON and smi logs).
 
+> **CORRECTION (2026-12-17 evening).** The numbers in this report, including the 80.1 tok/s figure and the "80 reached" statement in section 10, come from a session with the GPU held at about 1545 MHz. A later rerun under a different, unlocked clock state (median ~2400 MHz) measured the same depth-3 + 1 GiB configuration at 92.8 tok/s, and plain decoding at 45.9 rather than 40.2. Relative rankings inside one session are more reliable than absolute numbers across sessions. See `docs/log.md` and `results/mtp_rerun_ladder.tsv`; section 12 below gives the rerun results.
+
 ## 1. Does our file contain the updated MTP?
 Yes, as far as the file can show. The repo's README says every quant includes the MTP layer built in. Our two
 shards match the current repository's LFS hashes (`config/model.yaml`), so the built-in MTP is the Dec 7 release.
@@ -118,3 +120,25 @@ data movement and synchronization, which custom kernels would not directly addre
 - Per-component VRAM breakdown.
 - BF16 standalone MTP. Hash comparison of the standalone files against the repo.
 - Custom kernels: deliberately not started, per the brief.
+
+## 12. Depth ladder rerun (interleaved, clock logged)
+Same session, interleaved no-cache and 1 GiB cache runs, depths 1–8, bookend depth-3 runs. Source:
+`results/mtp_rerun_ladder.tsv`. Clock: median SM 2300–2580 MHz, not locked (min ~1890 MHz).
+
+| depth | no cache | 1 GiB cache | cache acceptance |
+|---|---|---|---|
+| 1 | 60.1 | 80.3 | 85% |
+| 2 | 61.6 | 90.3 | 82% |
+| 3 | 56.8 | 92.8 | 76% |
+| 4 | 53.4 | 89.8 | 65% |
+| 5 | 47.3 | 85.3 | 56% |
+| 6 | 42.5 | 77.0 | 50% |
+| 7 | 45.2 | 74.6 | 44% |
+| 8 | 43.7 | 65.4 | 41% |
+
+- With the cache, depths 2–4 are within about 3 tok/s of each other, with sd 5–10 over 12 requests: not separable here.
+  Depth 3 is the best mean. Depths 5 and above are clearly lower.
+- Without the cache, depth 2 is marginally best (61.6), but within noise of depth 1.
+- Prose is the weakest prompt at every depth above 2.
+- Depth 3 bookend: 95.1 at the start of the rerun, 92.8 at the end (the start run was overwritten in the JSON; its values are in the console log).
+- Depths 5, 6 and 8 under the earlier 1545 MHz session are NOT valid comparisons; see the log.
